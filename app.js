@@ -1,5 +1,5 @@
 // Replace this with your deployed Render backend URL, without a trailing slash.
-const API_BASE = "https://YOUR-RENDER-SERVICE.onrender.com";
+const API_BASE = "https://ezras-little-corner.onrender.com/";
 const $=id=>document.getElementById(id);
 let adminPassword=sessionStorage.getItem("corner_password")||"";
 async function api(path,options={}){const headers={"Content-Type":"application/json","X-Admin-Password":adminPassword,...(options.headers||{})};const r=await fetch(API_BASE+path,{...options,headers});const d=await r.json().catch(()=>({}));if(!r.ok)throw Error(d.error||"Something went wrong.");return d}
